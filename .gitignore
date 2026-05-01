@@ -1,0 +1,46 @@
+# Go
+bin/
+tmp/
+*.test
+*.prof
+
+# Go test cache
+.cache/
+
+# Coverage
+coverage.out
+coverage.html
+*.coverprofile
+
+# Build artifacts
+dist/
+build/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+.DS_Store?
+*.swp
+*.swo
+*~
+.AppleDouble
+.LSOverride
+
+# IDE
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+.vim/
+.emacs.d/
+
+# Claude
+.claude/
