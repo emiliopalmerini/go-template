@@ -25,6 +25,7 @@ docs/adr/                    # Architecture decisions
 ```
 
 Every slice follows the same internal layout:
+
 ```
 internal/<slice>/
   doc.go                     # Package overview
@@ -49,15 +50,19 @@ make clean        # Remove build artifacts
 ## Key Patterns
 
 ### Error Handling
+
 Domain code returns typed errors. HTTP / CLI adapters map them to transport-specific responses.
 
 ### Slice Composition
+
 Slices never import each other's internals. Cross-slice coordination goes through:
+
 - **Contract types** (`internal/<slice>/contract`) for read-only data exposed to callers.
 - **Bus events** (in-process pub/sub) for write-side reactions.
 - Direct imports of `app` + `domain` value objects are allowed only from explicit composition packages.
 
 ### Structured Logging
+
 Use `log/slog` with structured fields.
 
 ## Testing
